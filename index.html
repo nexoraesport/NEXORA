@@ -231,11 +231,34 @@ function renderPage(){const c=document.getElementById("nxPageContent");if(c)c.in
 function downloadBackup(){const blob=new Blob([JSON.stringify(nxState,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="nexora-admin-backup.json";a.click();URL.revokeObjectURL(url);toast("Yedek dosyası hazırlandı.")}
 root.addEventListener("click",async e=>{const page=e.target.closest("[data-page]");if(page){nxPage=page.dataset.page;if(nxPage==="applications"&&!nxPreviewMode)nxLoadApplications();renderPage();return}const b=e.target.closest("[data-action]");if(!b)return;const {action,id}=b.dataset;if(action==="close"){adminDialog.close();return}if(action==="signout"){if(!nxPreviewMode&&nxAuthClient)await nxAuthClient.auth.signOut();nxCurrentUser=null;nxRemoteReady=false;adminDialog.close();root.innerHTML="";return}if(action==="export"){downloadBackup();return}if(action==="import"){const input=document.createElement("input");input.type="file";input.accept="application/json";input.onchange=()=>{const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.roster||!Array.isArray(data.roster))throw Error();nxState={...freshState(),...data};saveState("YEDEK GERİ YÜKLENDİ");renderRoster();renderPage();toast("Yedek başarıyla yüklendi.")}catch(err){toast("Geçersiz yedek dosyası.",true)}};reader.readAsText(file)};input.click();return}if(action==="reset"){if(confirm("Tüm NEXORA yönetim demo verileri sıfırlansın mı?")){nxState=freshState();saveState("DEMO VERİLERİ SIFIRLANDI");renderRoster();renderPage();toast("Demo verileri sıfırlandı.")}return}if(action==="add-player"){entityAction("player");return}if(action==="edit-player"){entityAction("player",+id);return}if(action==="delete-player"){if(confirm("Bu oyuncu kaydı silinsin mi?")){nxState.roster.splice(+id,1);saveState("OYUNCU SİLİNDİ");renderRoster();renderPage()}return}if(action==="add-match"){entityAction("match");return}if(action==="edit-match"){entityAction("match",+id);return}if(action==="delete-match"){if(confirm("Maç kaydı silinsin mi?")){nxState.matches.splice(+id,1);saveState("MAÇ KAYDI SİLİNDİ");renderPage()}return}if(action==="add-news"){entityAction("news");return}if(action==="edit-news"){entityAction("news",+id);return}if(action==="delete-news"){if(confirm("Haber kaydı silinsin mi?")){nxState.news.splice(+id,1);saveState("HABER SİLİNDİ");renderPage()}return}if(action==="add-trophy"){entityAction("trophy");return}if(action==="edit-trophy"){entityAction("trophy",+id);return}if(action==="delete-trophy"){if(confirm("Başarı kaydı silinsin mi?")){nxState.trophies.splice(+id,1);saveState("BAŞARI SİLİNDİ");renderPage()}return}const generic=action.match(/^(add|edit|delete)-(application|transfer|training|staff|tournament|sponsor)$/);if(generic){const [,verb,type]=generic;if(verb==="add"){entityAction(type);return}if(verb==="edit"){entityAction(type,+id);return}const bucket={application:"applications",transfer:"transfers",training:"training",staff:"staff",tournament:"tournaments",sponsor:"sponsors"}[type];if(confirm("Bu kayıt silinsin mi?")){if(type==="application"&&!nxPreviewMode&&nxAuthClient){const item=nxState.applications[+id];const {error}=await nxAuthClient.from("applications").delete().eq("id",item.id);if(error){toast("Başvuru silinemedi.",true);return}await nxLoadApplications();toast("Başvuru silindi.");return}nxState[bucket].splice(+id,1);saveState(type.toUpperCase()+" KAYDI SİLİNDİ");renderPage();toast("Kayıt silindi.")}return}});
 root.addEventListener("change",e=>{if(e.target.matches("[data-setting]")){nxState.settings[e.target.dataset.setting]=e.target.checked;saveState("AYAR DEĞİŞTİRİLDİ: "+e.target.dataset.setting);toast("Ayar güncellendi.")}});
-document.getElementById("adminOpen").addEventListener("click",()=>{nxShowLogin();adminDialog.showModal()});
+// Yönetim Merkezi açılışı aşağıdaki bağımsız güvenli başlatıcıdan yapılır.
 document.getElementById("adminClose")?.addEventListener("click",()=>adminDialog.close());
 adminDialog.addEventListener("click",e=>{if(e.target===adminDialog)adminDialog.close()});
 renderRoster();
 const nxApplicationForm=document.getElementById("nexoraApplicationForm");if(nxApplicationForm){nxApplicationForm.addEventListener("submit",async e=>{e.preventDefault();const feedback=document.getElementById("applicationFeedback"),button=nxApplicationForm.querySelector('button[type="submit"]');const values=Object.fromEntries(new FormData(nxApplicationForm).entries());if(!values.consent){feedback.textContent="Lütfen başvuru onayını işaretle.";feedback.className="apply-feedback error";return}const client=nxGetAuthClient();if(!client){feedback.textContent="Başvuru sistemi henüz yapılandırılmadı. Lütfen daha sonra tekrar dene.";feedback.className="apply-feedback error";return}button.disabled=true;button.textContent="GÖNDERİLİYOR…";feedback.textContent="Başvurun güvenli şekilde iletiliyor…";feedback.className="apply-feedback";const {error}=await client.from("applications").insert({name:values.name.trim(),game_id:values.game_id.trim(),role:values.role,rank:values.rank,contact:values.contact.trim(),experience:values.experience.trim(),message:values.message.trim()});button.disabled=false;button.textContent="BAŞVURUYU GÖNDER ↗";if(error){console.error("Application submit failed",error);feedback.textContent="Başvuru şu an gönderilemedi. Biraz sonra tekrar dene.";feedback.className="apply-feedback error";return}nxApplicationForm.reset();feedback.textContent="Başvurun alındı! Değerlendirme sonucu için verdiğin iletişim kanalını takip et.";feedback.className="apply-feedback success"})}
 
+</script>
+<script>
+(()=> {
+  const button = document.getElementById("adminOpen");
+  const dialog = document.getElementById("adminDialog");
+  const panel = document.getElementById("nxAdminRoot");
+  if (!button || !dialog || !panel || button.dataset.nxBound === "1") return;
+  button.dataset.nxBound = "1";
+  button.addEventListener("click", () => {
+    try {
+      if (typeof nxShowLogin === "function") nxShowLogin();
+      if (!dialog.open) {
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+      }
+    } catch (error) {
+      console.error("NEXORA admin launcher:", error);
+      panel.innerHTML = '<div class="nx-login-wrap"><div class="nx-login-card"><h2>YÖNETİM MERKEZİ</h2><p>Yönetim ekranı başlatılamadı. Sayfayı yenileyip tekrar deneyin.</p><button class="nx-btn" type="button" onclick="document.getElementById(\'adminDialog\').close()">KAPAT</button></div></div>';
+      if (!dialog.open && typeof dialog.showModal === "function") dialog.showModal();
+      else if (!dialog.open) dialog.setAttribute("open", "");
+    }
+  });
+})();
 </script>
 </body></html>
