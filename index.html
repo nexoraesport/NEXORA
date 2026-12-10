@@ -283,8 +283,7 @@ function nxSafeMatchUrl(value){const url=String(value||"").trim();return /^https
 function renderPublicMatches(){
  const host=document.getElementById("nxPublicMatches");if(!host)return;
  const all=[...(nxAutoMatches||[]),...(nxState.matches||[])].filter(x=>x&&x.status);
- const order={"CANLI":0,"YAKLAŞIYOR":1,"TAMAMLANDI":2,"ERTELENDİ":3};
- const sorted=[...all].sort((a,b)=>(order[a.status]??4)-(order[b.status]??4)||String(a.date||"").localeCompare(String(b.date||"")));
+ const sorted=[...all].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.time||"").localeCompare(String(b.time||"")));
  const list=nxMatchFilter==="all"?sorted:sorted.filter(x=>x.status===nxMatchFilter);
  const filters=[["all","TÜMÜ"],["CANLI","CANLI"],["YAKLAŞIYOR","YAKLAŞAN"],["TAMAMLANDI","TAMAMLANAN"]];
  const filterHtml=filters.map(([value,label])=>'<button type="button" class="nx-match-filter '+(nxMatchFilter===value?"active":"")+'" data-public-filter="'+value+'">'+label+'</button>').join("");
