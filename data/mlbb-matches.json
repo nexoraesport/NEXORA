@@ -1,0 +1,15 @@
+{
+  "generatedAt": null,
+  "refreshMinutes": 5,
+  "matches": [],
+  "sources": [],
+  "errors": [],
+  "scope": [
+    "MLBB only"
+  ],
+  "turkey": {
+    "name": "MTC Türkiye",
+    "status": "MTC next season fixtures are not yet available in connected feed.",
+    "source": "https://liquipedia.net/mobilelegends/MTC_Turkiye_Championship/Season_8"
+  }
+}
