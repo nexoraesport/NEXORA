@@ -54,7 +54,7 @@ try {
   }
 } catch (error) { errors.push({source:"M8",message:String(error)}); }
 
-const cutoffDate = new Date(now.getTime() - 14 * 86400000).toISOString().slice(0,10);
+const cutoffDate = new Date(now.getTime() - 60 * 86400000).toISOString().slice(0,10);
 for (let i = out.length - 1; i >= 0; i--) if (out[i].date < cutoffDate) out.splice(i,1);
 out.sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 const data = {
@@ -64,6 +64,15 @@ const data = {
   turkey:{ name:"MTC Türkiye", status:"MTC Season 8 ended on 2026-11-07; the next season fixture list is not yet available in the connected feed.", source:"https://liquipedia.net/mobilelegends/MTC_Turkiye_Championship/Season_8" },
   sources, errors, matches:out
 };
-await import("node:fs/promises").then(fs => fs.mkdir("data",{recursive:true}));
-await import("node:fs/promises").then(fs => fs.writeFile("data/mlbb-matches.json", JSON.stringify(data,null,2)+"\n"));
-console.log(`Wrote ${out.length} matches; ${errors.length} source errors.`);
+const fs = await import("node:fs/promises");
+await fs.mkdir("data",{recursive:true});
+let previous = null;
+try { previous = JSON.parse(await fs.readFile("data/mlbb-matches.json","utf8")); } catch {}
+if (out.length === 0 && previous?.matches?.length) {
+  console.log("No fixtures in the current source window; keeping the last known match archive.");
+} else if (previous && JSON.stringify(previous.matches) === JSON.stringify(data.matches) && JSON.stringify(previous.sources) === JSON.stringify(data.sources) && JSON.stringify(previous.turkey) === JSON.stringify(data.turkey)) {
+  console.log("No match data changes; keeping the existing sync timestamp.");
+} else {
+  await fs.writeFile("data/mlbb-matches.json", JSON.stringify(data,null,2)+"\n");
+  console.log(`Wrote ${out.length} matches; ${errors.length} source errors.`);
+}
