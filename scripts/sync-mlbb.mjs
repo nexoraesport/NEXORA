@@ -83,7 +83,7 @@ await Promise.all(detailCandidates.map(async match => {
         ].join(" | "));
       }
     }
-    if (rows.length) match.playerStats = rows.join("\\n");
+    if (rows.length) match.playerStats = rows.join("\n");
   } catch (error) {
     // A missing detail endpoint must not break the fixture feed.
     console.log(`No player stats for ${match.id}: ${String(error)}`);
