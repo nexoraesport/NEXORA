@@ -54,6 +54,8 @@ try {
   }
 } catch (error) { errors.push({source:"M8",message:String(error)}); }
 
+const cutoffDate = new Date(now.getTime() - 14 * 86400000).toISOString().slice(0,10);
+for (let i = out.length - 1; i >= 0; i--) if (out[i].date < cutoffDate) out.splice(i,1);
 out.sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
 const data = {
   generatedAt:now.toISOString(),
