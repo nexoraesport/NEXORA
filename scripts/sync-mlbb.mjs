@@ -1,0 +1,67 @@
+const API = "https://mpl.mlbbhub.com/api/v2";
+const regions = ["id", "ph", "my", "mm"];
+const names = { id:"MPL Indonesia", ph:"MPL Philippines", my:"MPL Malaysia", mm:"MSL Myanmar" };
+const now = new Date();
+const out = [];
+const sources = [];
+const errors = [];
+
+async function get(url) {
+  const response = await fetch(url, { headers: { "accept":"application/json", "user-agent":"NEXORA-MLBB-Match-Center/1.0" } });
+  if (!response.ok) throw new Error(`${response.status} ${url}`);
+  return response.json();
+}
+const teamName = (team) => team?.name || team?.label || "TBD";
+const statusTr = (status) => status === "live" ? "CANLI" : status === "completed" ? "TAMAMLANDI" : "YAKLAŞIYOR";
+
+for (const region of regions) {
+  try {
+    const payload = await get(`${API}/regions/${region}/seasons/current/matches`);
+    sources.push({ name:names[region], source:payload.meta?.source || [], updatedAt:payload.meta?.updatedAt || null, credit:payload.meta?.credit || null });
+    for (const m of payload.data || []) {
+      const date = m.localDate || (m.scheduledAt ? m.scheduledAt.slice(0,10) : "");
+      if (!date) continue;
+      out.push({
+        id:`mpl-${region}-${m.id}`, providerId:m.id, region,
+        tournament:`${names[region]} · Season ${m.season}`,
+        blueTeam:teamName(m.teamA), redTeam:teamName(m.teamB),
+        score:m.scoreA == null && m.scoreB == null ? "VS" : `${m.scoreA ?? 0} - ${m.scoreB ?? 0}`,
+        status:statusTr(m.status), date, time:m.localTime || "",
+        format:`BO${m.bestOf || 3}`, sourceUrl:"https://mpl.mlbbhub.com/",
+        detailUrl:`${API}/matches/${encodeURIComponent(m.id)}`,
+        provider:"MPL Hub", credit:payload.meta?.credit || null
+      });
+    }
+  } catch (error) { errors.push({source:names[region],message:String(error)}); }
+}
+
+try {
+  const event = await get(`${API}/events/m8`);
+  sources.push({ name:"M8 World Championship", source:["mlbbhub","Liquipedia"], updatedAt:null, credit:null });
+  for (const m of event.matches || []) {
+    const date = m.day || "";
+    if (!date) continue;
+    const stage = ({ "wild-card-groups":"M8 Wild Card · Gruplar", "wild-card-bracket":"M8 Wild Card · Eleme", swiss:"M8 Main Stage · Swiss", knockout:"M8 Main Stage · Playoff", "grand-final":"M8 Büyük Final" })[m.stage] || "M8";
+    out.push({
+      id:`m8-${m.id}`, providerId:m.id, region:"m8",
+      tournament:stage, blueTeam:m.team_a || "TBD", redTeam:m.team_b || "TBD",
+      score:m.score_a == null && m.score_b == null ? "VS" : `${m.score_a ?? 0} - ${m.score_b ?? 0}`,
+      status:m.completed ? "TAMAMLANDI" : "YAKLAŞIYOR",
+      date, time:"", format:m.best_of ? `BO${m.best_of}` : "M8",
+      sourceUrl:event.source_url || "https://mlbbesports.com/",
+      detailUrl:"", provider:"M8 event feed", credit:"M8 schedule/results via MPL Hub event feed"
+    });
+  }
+} catch (error) { errors.push({source:"M8",message:String(error)}); }
+
+out.sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+const data = {
+  generatedAt:now.toISOString(),
+  refreshMinutes:5,
+  scope:["MLBB only","MPL Indonesia","MPL Philippines","MPL Malaysia","MSL Myanmar","M8 Wild Card","M8 Main Stage"],
+  turkey:{ name:"MTC Türkiye", status:"MTC Season 8 ended on 2026-11-07; the next season fixture list is not yet available in the connected feed.", source:"https://liquipedia.net/mobilelegends/MTC_Turkiye_Championship/Season_8" },
+  sources, errors, matches:out
+};
+await import("node:fs/promises").then(fs => fs.mkdir("data",{recursive:true}));
+await import("node:fs/promises").then(fs => fs.writeFile("data/mlbb-matches.json", JSON.stringify(data,null,2)+"\n"));
+console.log(`Wrote ${out.length} matches; ${errors.length} source errors.`);
