@@ -89,3 +89,21 @@ using (
   bucket_id = 'player-avatars'
   and exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('owner','admin','manager'))
 );
+
+
+-- Public read-only feed: expose ONLY match records from the private admin state.
+-- This view intentionally does not expose applications, inquiries, staff, sponsors or admin notes.
+create or replace view public.public_mlbb_matches
+with (security_barrier = true)
+as
+select match_rows.match
+from public.club_state
+cross join lateral jsonb_array_elements(
+  case
+    when jsonb_typeof(state->'matches') = 'array' then state->'matches'
+    else '[]'::jsonb
+  end
+) as match_rows(match)
+where id = 1;
+
+grant select on public.public_mlbb_matches to anon, authenticated;
