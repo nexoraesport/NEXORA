@@ -54,6 +54,42 @@ try {
   }
 } catch (error) { errors.push({source:"M8",message:String(error)}); }
 
+
+/*
+ * Pull player/game statistics in the server-side workflow. The public site
+ * is hosted on GitHub Pages, so browser-side requests to the provider API
+ * can be blocked by cross-origin restrictions.
+ */
+const detailCandidates = out
+  .filter(match => match.detailUrl && (match.status === "TAMAMLANDI" || match.status === "CANLI"))
+  .sort((a,b) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time))
+  .slice(0, 10);
+await Promise.all(detailCandidates.map(async match => {
+  try {
+    const payload = await get(match.detailUrl);
+    const detail = payload.data || payload;
+    const games = Array.isArray(detail.games) ? detail.games : [];
+    const rows = [];
+    for (const game of games) {
+      for (const player of (game.players || [])) {
+        rows.push([
+          player.team?.name || "—",
+          player.player?.name || "—",
+          player.kills ?? "—",
+          player.deaths ?? "—",
+          player.assists ?? "—",
+          player.gold ?? "—",
+          player.mvp ? "MVP" : "—"
+        ].join(" | "));
+      }
+    }
+    if (rows.length) match.playerStats = rows.join("\\n");
+  } catch (error) {
+    // A missing detail endpoint must not break the fixture feed.
+    console.log(`No player stats for ${match.id}: ${String(error)}`);
+  }
+}));
+
 const cutoffDate = new Date(now.getTime() - 60 * 86400000).toISOString().slice(0,10);
 for (let i = out.length - 1; i >= 0; i--) if (out[i].date < cutoffDate) out.splice(i,1);
 out.sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
