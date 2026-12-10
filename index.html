@@ -278,7 +278,7 @@ const freshState=()=>({roster:defaultRoster.map(x=>({...x})),matches:[],news:[],
 function getState(){try{const raw=JSON.parse(localStorage.getItem(NXKEY));if(raw&&typeof raw==="object")return {...freshState(),...raw,settings:{...freshState().settings,...(raw.settings||{})}};const legacy=JSON.parse(localStorage.getItem("nexoraRosterV2"));const base=freshState();if(Array.isArray(legacy))base.roster=legacy.map((p,i)=>({...base.roster[i%base.roster.length],...p}));return base}catch(e){return freshState()}}
 let nxState=getState(),nxPage="dashboard";
 let nxMatchFilter="all";
-function nxSafeMatchUrl(value){const url=String(value||"").trim();return /^https?:\\/\\//i.test(url)?url:""}
+function nxSafeMatchUrl(value){const url=String(value||"").trim();return /^https?:\/\//i.test(url)?url:""}
 function renderPublicMatches(){
  const host=document.getElementById("nxPublicMatches");if(!host)return;
  const all=(nxState.matches||[]).filter(x=>x&&x.status);
@@ -289,7 +289,7 @@ function renderPublicMatches(){
  const filterHtml=filters.map(([value,label])=>'<button type="button" class="nx-match-filter '+(nxMatchFilter===value?"active":"")+'" data-public-filter="'+value+'">'+label+'</button>').join("");
  if(!all.length){host.innerHTML='<div class="nx-match-empty"><span class="nx-match-empty-mark">MLBB</span><h3>HENÜZ DOĞRULANMIŞ MAÇ YOK</h3><p>Maçlar yönetim panelinden kaynak bağlantılarıyla eklendiğinde burada listelenecek. Şu anda canlı skor veya KDA uydurulmamaktadır.</p></div>';return}
  const cards=list.map(x=>{
-  const rows=String(x.playerStats||"").split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>line.split("|").map(v=>v.trim()));
+  const rows=String(x.playerStats||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>line.split("|").map(v=>v.trim()));
   const stats=rows.length?'<div class="nx-kda-wrap"><table class="nx-kda-table"><thead><tr><th>TAKIM</th><th>OYUNCU</th><th>K</th><th>Ö</th><th>A</th><th>ALTIN</th><th>MVP</th></tr></thead><tbody>'+rows.map(p=>'<tr>'+Array.from({length:7},(_,i)=>'<td>'+esc(p[i]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<p style="color:#9f91b0;font-size:10px;margin:12px 0 0">Bu maç için oyuncu KDA verisi henüz eklenmedi.</p>';
   const source=nxSafeMatchUrl(x.sourceUrl),stream=nxSafeMatchUrl(x.stream);
   const links=(source||stream)?'<div class="nx-match-links">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">MAÇ KAYNAĞI ↗</a>':"")+(stream?'<a href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">YAYINI İZLE ↗</a>':"")+'</div>':"";
@@ -299,6 +299,7 @@ function renderPublicMatches(){
  host.innerHTML='<div class="nx-match-filterbar">'+filterHtml+'</div><div class="nx-match-list">'+(cards||'<div class="nx-match-empty"><h3>BU FİLTREDE MAÇ YOK</h3><p>Başka bir maç durumunu seçebilirsin.</p></div>')+'</div>';
  host.querySelectorAll("[data-public-filter]").forEach(button=>button.addEventListener("click",()=>{nxMatchFilter=button.dataset.publicFilter;renderPublicMatches()}));
 }
+renderPublicMatches();
 
 function saveState(note){if(note){nxState.activity.unshift({text:note,time:new Date().toLocaleString("tr-TR")});nxState.activity=nxState.activity.slice(0,12)}try{localStorage.setItem(NXKEY,JSON.stringify(nxState))}catch(e){toast("Tarayıcı depolaması dolu veya kullanılamıyor.",true)}nxQueueRemoteSave(note)}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
