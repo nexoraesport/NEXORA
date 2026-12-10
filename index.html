@@ -300,6 +300,14 @@ function renderPublicMatches(){
  host.querySelectorAll("[data-public-filter]").forEach(button=>button.addEventListener("click",()=>{nxMatchFilter=button.dataset.publicFilter;renderPublicMatches()}));
 }
 renderPublicMatches();
+async function nxLoadPublicMatches(){
+ const client=nxGetAuthClient();if(!client)return;
+ const {data,error}=await client.from("public_mlbb_matches").select("match");
+ if(error){console.warn("Public MLBB match feed is not configured yet",error);return}
+ nxState.matches=(data||[]).map(row=>row.match).filter(match=>match&&typeof match==="object");
+ renderPublicMatches();
+}
+nxLoadPublicMatches();
 
 function saveState(note){if(note){nxState.activity.unshift({text:note,time:new Date().toLocaleString("tr-TR")});nxState.activity=nxState.activity.slice(0,12)}try{localStorage.setItem(NXKEY,JSON.stringify(nxState))}catch(e){toast("Tarayıcı depolaması dolu veya kullanılamıyor.",true)}nxQueueRemoteSave(note)}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
