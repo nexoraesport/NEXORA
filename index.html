@@ -376,22 +376,7 @@ function renderPublicMatches(){
  host.innerHTML='<div class="nx-match-toolbar"><div class="nx-match-filterbar">'+filterHtml+'</div><select class="nx-match-tournament-select" id="nxMatchTournamentSelect" aria-label="Lig veya turnuva seç">'+tournamentOptions+'</select></div><p class="nx-match-count">'+list.length+' MAÇ · '+(nxMatchTournament==="all"?"TÜM LİGLER":esc(nxMatchTournament).toUpperCase())+'</p><div class="nx-match-list">'+(cards||'<div class="nx-match-empty"><h3>BU SEÇİMDE MAÇ YOK</h3><p>Başka bir lig, turnuva veya durum seçebilirsin.</p></div>')+'</div>';
  host.querySelectorAll("[data-public-filter]").forEach(button=>button.addEventListener("click",()=>{nxMatchFilter=button.dataset.publicFilter;renderPublicMatches()}));
  host.querySelector("#nxMatchTournamentSelect")?.addEventListener("change",event=>{nxMatchTournament=event.target.value;renderPublicMatches()});
- host.querySelectorAll(".nx-match-card details").forEach(details=>details.addEventListener("toggle",()=>{if(details.open&&!details.dataset.loaded){const url=details.closest(".nx-match-card")?.dataset.autoMatch;if(url)nxLoadAutoMatchDetail(url,details);else details.dataset.loaded="1"}}));
-}
-async function nxLoadAutoMatchDetail(url,details){
- details.dataset.loaded="1";
- details.insertAdjacentHTML("beforeend",'<p class="nx-match-loading">MAÇ VERİSİ YÜKLENİYOR…</p>');
- try{
-  const response=await fetch(url,{headers:{accept:"application/json"}});
-  if(!response.ok)throw new Error("detail unavailable");
-  const payload=await response.json(),match=payload.data||payload,games=Array.isArray(match.games)?match.games:[];
-  const sections=games.map(game=>{
-   const players=(game.players||[]).map(p=>'<tr><td>'+esc(p.team?.name||"—")+'</td><td>'+esc(p.player?.name||"—")+'</td><td>'+esc(p.hero?.name||"—")+'</td><td>'+esc(p.kills??"—")+'</td><td>'+esc(p.deaths??"—")+'</td><td>'+esc(p.assists??"—")+'</td><td>'+esc(p.gold??"—")+'</td></tr>').join("");
-   return '<h4 style="color:#d8b4fe;margin:16px 0 8px">OYUN '+esc(game.gameNo||"")+'</h4>'+(players?'<div class="nx-kda-wrap"><table class="nx-kda-table"><thead><tr><th>TAKIM</th><th>OYUNCU</th><th>KARAKTER</th><th>K</th><th>Ö</th><th>A</th><th>ALTIN</th></tr></thead><tbody>'+players+'</tbody></table></div>':'<p>Bu oyun için oyuncu istatistikleri kaynakta yayımlanmamış.</p>');
-  }).join("");
-  details.querySelector(".nx-match-loading")?.remove();
-  details.insertAdjacentHTML("beforeend",games.length?sections:'<p>Maç ayrıntıları henüz kaynak tarafından yayımlanmamış.</p>');
- }catch(error){details.querySelector(".nx-match-loading")?.remove();details.insertAdjacentHTML("beforeend",'<p>Canlı detay alınamadı. Daha sonra tekrar deneyebilirsin.</p>');}
+ host.querySelectorAll(".nx-match-card details").forEach(details=>details.addEventListener("toggle",()=>{if(details.open)details.dataset.loaded="1"}));
 }
 async function nxLoadAutoMatches(){
  try{
