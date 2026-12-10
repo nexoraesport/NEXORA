@@ -1,6 +1,11 @@
 name: NEXORA MLBB Match Sync
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mlbb-sync.yml"
+      - "scripts/sync-mlbb.mjs"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
