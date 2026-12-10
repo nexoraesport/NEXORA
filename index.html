@@ -159,6 +159,26 @@ dialog::backdrop{background:rgba(3,3,9,.82);backdrop-filter:blur(7px)}
 .nx-match-footnote{color:#81758f;font-size:9px;line-height:1.7;margin-top:14px}
 .nx-match-admin-note{margin:14px 0;padding:13px 15px;border:1px solid rgba(168,85,247,.2);border-radius:10px;background:rgba(168,85,247,.06);color:#b9acc9;font-size:10px;line-height:1.7}
 @media(max-width:720px){.nx-match-center{padding:65px 0}.nx-match-card{grid-template-columns:1fr;gap:12px;padding:16px}.nx-match-meta{display:flex;justify-content:space-between;gap:12px;align-items:center}.nx-match-meta strong{margin:0;text-align:right}.nx-match-state{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}.nx-match-state small{margin:0}.nx-match-teams{gap:8px}.nx-match-details{grid-column:auto}}
+
+/* Compact headline ticker */
+.nx-news-ticker{position:relative;z-index:5;background:linear-gradient(90deg,#120b20,#1b1028 55%,#120b20);border-top:1px solid rgba(196,145,255,.12);border-bottom:1px solid rgba(196,145,255,.16)}
+.nx-news-ticker-inner{max-width:1200px;margin:auto;min-height:46px;padding:8px 22px;display:flex;align-items:center;gap:14px}
+.nx-news-ticker-label{flex:none;color:#d8b4fe;font-size:9px;font-weight:900;letter-spacing:.16em}
+.nx-news-ticker-link{min-width:0;flex:1;display:flex;align-items:center;gap:10px;color:#f5efff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-news-ticker-link:hover{color:#d8b4fe}
+.nx-news-ticker-link span{color:#9d8cad;font-size:9px;font-weight:700;flex:none}
+.nx-news-ticker-controls{display:flex;align-items:center;gap:6px;flex:none}
+.nx-news-ticker-controls button{width:25px;height:25px;border:1px solid rgba(216,180,254,.2);border-radius:50%;background:transparent;color:#d8b4fe;cursor:pointer}
+.nx-news-ticker-count{min-width:28px;text-align:center;color:#8d7d9e;font-size:9px}
+.nx-match-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.nx-match-filterbar{display:flex;gap:6px;flex-wrap:wrap}
+.nx-match-filter{border:1px solid rgba(190,150,230,.18);background:rgba(255,255,255,.025);color:#a99bb8;border-radius:6px;padding:8px 11px;font-size:9px;font-weight:800;letter-spacing:.06em;cursor:pointer}
+.nx-match-filter.active{background:rgba(168,85,247,.16);border-color:rgba(192,132,252,.5);color:#ead8ff}
+.nx-match-tournament-select{min-width:190px;max-width:100%;border:1px solid rgba(190,150,230,.22);background:#160f20;color:#eadff5;border-radius:6px;padding:9px 30px 9px 11px;font-size:10px;outline:none}
+.nx-match-count{color:#94869f;font-size:9px;letter-spacing:.05em;margin:0 0 12px}
+.nx-match-card.nx-featured-match{border-color:rgba(192,132,252,.34);box-shadow:0 8px 30px rgba(111,45,160,.08)}
+@media(max-width:600px){.nx-news-ticker-inner{padding:8px 14px;gap:9px}.nx-news-ticker-label{font-size:8px}.nx-news-ticker-link{font-size:10px}.nx-news-ticker-controls button{width:23px;height:23px}.nx-match-toolbar{align-items:stretch}.nx-match-tournament-select{width:100%;min-width:0}.nx-match-filterbar{width:100%}.nx-match-filter{flex:1;padding:8px 6px}}
+
 </style>
 </head>
 <body>
@@ -167,6 +187,13 @@ dialog::backdrop{background:rgba(3,3,9,.82);backdrop-filter:blur(7px)}
   <nav class="links" id="navLinks"><a href="#about" data-i18n="navAbout">Hakkımızda</a><a href="#roster" data-i18n="navRoster">Kadromuz</a><a href="#transfer">Transfer</a><a href="#matches" data-i18n="navMatches">Maç Takvimi</a><a href="#achievements" data-i18n="navWins">Başarılar</a><a href="#news" data-i18n="navNews">Haberler</a><a href="#join" data-i18n="navJoin">Bize Katıl</a><a href="#partnerships">İş Birliği</a></nav>
   <div class="nav-actions"><button class="lang" id="langBtn" aria-label="Change language">EN</button><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
 </div></header>
+<div class="nx-news-ticker" aria-label="Son haberler">
+ <div class="nx-news-ticker-inner">
+  <strong class="nx-news-ticker-label">NEXORA / SON HABER</strong>
+  <a class="nx-news-ticker-link" id="nxNewsTickerLink" href="https://en.moonton.com/news/388.html" target="_blank" rel="noopener noreferrer"><span id="nxNewsTickerTag">M8 WORLD CHAMPIONSHIP</span><b id="nxNewsTickerTitle">M8 Dünya Şampiyonası İstanbul'a geliyor</b></a>
+  <div class="nx-news-ticker-controls"><button type="button" id="nxNewsTickerPrev" aria-label="Önceki haber">‹</button><span class="nx-news-ticker-count" id="nxNewsTickerCount">1 / 3</span><button type="button" id="nxNewsTickerNext" aria-label="Sonraki haber">›</button></div>
+ </div>
+</div>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid">
   <div><span class="eyebrow" data-i18n="heroEyebrow">MOBILE LEGENDS: BANG BANG ORGANIZATION</span><h1>NEXORA<br><span class="stroke">ESPORTS</span></h1><p data-i18n="heroText">Sınırları zorlamak için buradayız. Strateji, disiplin ve takım ruhuyla arenada kendi hikâyemizi yazıyoruz. Bu sadece bir oyun değil; birlikte büyüttüğümüz bir rekabet kültürü.</p><div class="actions"><a class="btn btn-primary" href="#join" data-i18n="heroCta">KADROYA BAŞVUR ↗</a><a class="btn btn-ghost" href="#about" data-i18n="heroMore">BİZ KİMİZ?</a></div></div>
@@ -278,26 +305,42 @@ const freshState=()=>({roster:defaultRoster.map(x=>({...x})),matches:[],news:[],
 function getState(){try{const raw=JSON.parse(localStorage.getItem(NXKEY));if(raw&&typeof raw==="object")return {...freshState(),...raw,settings:{...freshState().settings,...(raw.settings||{})}};const legacy=JSON.parse(localStorage.getItem("nexoraRosterV2"));const base=freshState();if(Array.isArray(legacy))base.roster=legacy.map((p,i)=>({...base.roster[i%base.roster.length],...p}));return base}catch(e){return freshState()}}
 let nxState=getState(),nxPage="dashboard";
 let nxMatchFilter="all";
+let nxMatchTournament="all";
 let nxAutoMatches=[];
-function nxSafeMatchUrl(value){const url=String(value||"").trim();return /^https?:\/\//i.test(url)?url:""}
+const nxKnownTeams=["aurora gaming","fut esports","team liquid","team liquid ph","onic","rrq","rrq hoshi","fnatic onic","blacklist international","ap.bren","falcons","selangor red giants","homebois","geek fam","bigetron","evos","alter ego","dewa united","yangon galacticos","team spirit","echo","rsg","todak","omega esports","brave esports"];
+function nxTeamPopularity(match){
+ const names=[match.blueTeam||"",match.redTeam||""].join(" ").toLowerCase();
+ return nxKnownTeams.reduce((score,team)=>score+(names.includes(team)?1:0),0);
+}
 function renderPublicMatches(){
  const host=document.getElementById("nxPublicMatches");if(!host)return;
  const all=[...(nxAutoMatches||[]),...(nxState.matches||[])].filter(x=>x&&x.status);
- const sorted=[...all].sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.time||"").localeCompare(String(b.time||"")));
- const list=nxMatchFilter==="all"?sorted:sorted.filter(x=>x.status===nxMatchFilter);
- const filters=[["all","TÜMÜ"],["CANLI","CANLI"],["YAKLAŞIYOR","YAKLAŞAN"],["TAMAMLANDI","TAMAMLANAN"]];
+ const tournaments=[...new Set(all.map(x=>String(x.tournament||"Diğer").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"tr"));
+ const filtered=all.filter(x=>(nxMatchFilter==="all"||x.status===nxMatchFilter)&&(nxMatchTournament==="all"||String(x.tournament||"Diğer").trim()===nxMatchTournament));
+ const statusOrder={"CANLI":0,"YAKLAŞIYOR":1,"ERTELENDİ":2,"TAMAMLANDI":3};
+ const list=[...filtered].sort((a,b)=>{
+  const status=(statusOrder[String(a.status).toUpperCase()]??4)-(statusOrder[String(b.status).toUpperCase()]??4);
+  if(status)return status;
+  const popular=nxTeamPopularity(b)-nxTeamPopularity(a);
+  if(popular)return popular;
+  return String(a.date||"").localeCompare(String(b.date||""))||String(a.time||"").localeCompare(String(b.time||""));
+ });
+ const filters=[["all","TÜMÜ"],["CANLI","CANLI"],["YAKLAŞIYOR","YAKLAŞAN"],["TAMAMLANDI","BİTEN"]];
  const filterHtml=filters.map(([value,label])=>'<button type="button" class="nx-match-filter '+(nxMatchFilter===value?"active":"")+'" data-public-filter="'+value+'">'+label+'</button>').join("");
- if(!all.length){host.innerHTML='<div class="nx-match-empty"><span class="nx-match-empty-mark">MLBB</span><h3>HENÜZ DOĞRULANMIŞ MAÇ YOK</h3><p>Maçlar yönetim panelinden kaynak bağlantılarıyla eklendiğinde burada listelenecek. Şu anda canlı skor veya KDA uydurulmamaktadır.</p></div>';return}
+ const tournamentOptions='<option value="all">Tüm ligler / turnuvalar</option>'+tournaments.map(t=>'<option value="'+esc(t)+'" '+(nxMatchTournament===t?"selected":"")+'>'+esc(t)+'</option>').join("");
+ if(!all.length){host.innerHTML='<div class="nx-match-empty"><span class="nx-match-empty-mark">MLBB</span><h3>HENÜZ DOĞRULANMIŞ MAÇ YOK</h3><p>Maçlar doğrulanmış kaynaklardan geldikçe burada listelenecek.</p></div>';return}
  const cards=list.map(x=>{
   const rows=String(x.playerStats||"").split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>line.split("|").map(v=>v.trim()));
-  const stats=rows.length?'<div class="nx-kda-wrap"><table class="nx-kda-table"><thead><tr><th>TAKIM</th><th>OYUNCU</th><th>K</th><th>Ö</th><th>A</th><th>ALTIN</th><th>MVP</th></tr></thead><tbody>'+rows.map(p=>'<tr>'+Array.from({length:7},(_,i)=>'<td>'+esc(p[i]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<p style="color:#9f91b0;font-size:10px;margin:12px 0 0">Bu maç için oyuncu KDA verisi henüz eklenmedi.</p>';
+  const stats=rows.length?'<div class="nx-kda-wrap"><table class="nx-kda-table"><thead><tr><th>TAKIM</th><th>OYUNCU</th><th>K</th><th>Ö</th><th>A</th><th>ALTIN</th><th>MVP</th></tr></thead><tbody>'+rows.map(p=>'<tr>'+Array.from({length:7},(_,i)=>'<td>'+esc(p[i]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<p style="color:#9f91b0;font-size:10px;margin:12px 0 0">Oyuncu istatistikleri kaynakta yayımlandığında burada görünecek.</p>';
   const source=nxSafeMatchUrl(x.sourceUrl),stream=nxSafeMatchUrl(x.stream);
-  const links=(source||stream)?'<div class="nx-match-links">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">MAÇ KAYNAĞI ↗</a>':"")+(stream?'<a href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">YAYINI İZLE ↗</a>':"")+'</div>':"";
+  const links=(source||stream)?'<div class="nx-match-links">'+(source?'<a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">KAYNAK ↗</a>':"")+(stream?'<a href="'+esc(stream)+'" target="_blank" rel="noopener noreferrer">YAYIN ↗</a>':"")+'</div>':"";
   const status=String(x.status||"").toUpperCase(),date=[x.date,x.time].filter(Boolean).join(" · ");
-  return '<article class="nx-match-card" data-auto-match="'+esc(x.detailUrl||"")+'"><div class="nx-match-meta"><div><small>MLBB · '+esc(x.tournament||"LİG")+'</small><strong>'+esc(x.format||"SERİ")+'</strong></div><strong>'+esc(date||"TARİH BELİRTİLMEDİ")+'</strong></div><div class="nx-match-teams"><div class="nx-match-team">'+esc(x.blueTeam||"TAKIM 1")+'</div><div class="nx-match-score">'+esc(x.score||"VS")+'<small>SKOR</small></div><div class="nx-match-team">'+esc(x.redTeam||"TAKIM 2")+'</div></div><div class="nx-match-state"><b class="'+(status==="CANLI"?"live":"")+'">'+esc(status)+'</b><small>'+(status==="CANLI"?"KARŞILAŞMA DEVAM EDİYOR":status==="TAMAMLANDI"?"MAÇ TAMAMLANDI":status==="ERTELENDİ"?"YENİ TARİH BEKLENİYOR":"MAÇ TAKVİMİ")+'</small></div><details class="nx-match-details"><summary>OYUNCU İSTATİSTİKLERİ & MAÇ BİLGİSİ</summary>'+stats+links+'</details></article>';
+  const featured=nxTeamPopularity(x)>0;
+  return '<article class="nx-match-card '+(featured?"nx-featured-match":"")+'" data-auto-match="'+esc(x.detailUrl||"")+'"><div class="nx-match-meta"><div><small>'+esc(x.tournament||"MLBB")+'</small><strong>'+esc(x.format||"SERİ")+'</strong></div><strong>'+esc(date||"TARİH YOK")+'</strong></div><div class="nx-match-teams"><div class="nx-match-team">'+esc(x.blueTeam||"TAKIM 1")+'</div><div class="nx-match-score">'+esc(x.score||"VS")+'<small>SKOR</small></div><div class="nx-match-team">'+esc(x.redTeam||"TAKIM 2")+'</div></div><div class="nx-match-state"><b class="'+(status==="CANLI"?"live":"")+'">'+esc(status)+'</b>'+(featured?'<small>ÖNE ÇIKAN TAKIM</small>':"")+'</div><details class="nx-match-details"><summary>MAÇ DETAYI</summary>'+stats+links+'</details></article>';
  }).join("");
- host.innerHTML='<div class="nx-match-filterbar">'+filterHtml+'</div><div class="nx-match-list">'+(cards||'<div class="nx-match-empty"><h3>BU FİLTREDE MAÇ YOK</h3><p>Başka bir maç durumunu seçebilirsin.</p></div>')+'</div>';
+ host.innerHTML='<div class="nx-match-toolbar"><div class="nx-match-filterbar">'+filterHtml+'</div><select class="nx-match-tournament-select" id="nxMatchTournamentSelect" aria-label="Lig veya turnuva seç">'+tournamentOptions+'</select></div><p class="nx-match-count">'+list.length+' MAÇ · '+(nxMatchTournament==="all"?"TÜM LİGLER":esc(nxMatchTournament).toUpperCase())+'</p><div class="nx-match-list">'+(cards||'<div class="nx-match-empty"><h3>BU SEÇİMDE MAÇ YOK</h3><p>Başka bir lig, turnuva veya durum seçebilirsin.</p></div>')+'</div>';
  host.querySelectorAll("[data-public-filter]").forEach(button=>button.addEventListener("click",()=>{nxMatchFilter=button.dataset.publicFilter;renderPublicMatches()}));
+ host.querySelector("#nxMatchTournamentSelect")?.addEventListener("change",event=>{nxMatchTournament=event.target.value;renderPublicMatches()});
  host.querySelectorAll(".nx-match-card details").forEach(details=>details.addEventListener("toggle",()=>{if(details.open&&!details.dataset.loaded){const url=details.closest(".nx-match-card")?.dataset.autoMatch;if(url)nxLoadAutoMatchDetail(url,details);else details.dataset.loaded="1"}}));
 }
 async function nxLoadAutoMatchDetail(url,details){
@@ -404,4 +447,22 @@ const nxApplicationForm=document.getElementById("nexoraApplicationForm");if(nxAp
 })();
 </script>
 <!-- MLBB automated calendar feed enabled -->
+<script>
+(function(){
+ const items=[
+  {tag:"M8 WORLD CHAMPIONSHIP",title:"M8 Dünya Şampiyonası İstanbul'a geliyor",url:"https://en.moonton.com/news/388.html"},
+  {tag:"İSTANBUL · OCAK 2027",title:"M8'in İstanbul sahneleri belli oldu",url:"https://www.biletix.com/etkinlik-grup/5658352273/ISTANBUL/tr/mobile-legends-bang-bang-m8-world-championship-2027"},
+  {tag:"TURNUVA FORMATI · M8",title:"16 takım Swiss Stage formatında yarışacak",url:"https://mlbbesports.com/news/m8-world-championship-to-set-sail-from-bangkok-to-istanbul-tournament-format-venue-and-ticketing-unveiled-for-historic-europe-debut"}
+ ];
+ let index=0,timer;
+ const link=document.getElementById("nxNewsTickerLink"),tag=document.getElementById("nxNewsTickerTag"),title=document.getElementById("nxNewsTickerTitle"),count=document.getElementById("nxNewsTickerCount");
+ if(!link||!tag||!title||!count)return;
+ function show(next){index=(next+items.length)%items.length;const item=items[index];tag.textContent=item.tag;title.textContent=item.title;link.href=item.url;count.textContent=(index+1)+" / "+items.length;}
+ function restart(){clearInterval(timer);timer=setInterval(()=>show(index+1),5000);}
+ document.getElementById("nxNewsTickerPrev")?.addEventListener("click",()=>{show(index-1);restart()});
+ document.getElementById("nxNewsTickerNext")?.addEventListener("click",()=>{show(index+1);restart()});
+ const ticker=document.querySelector(".nx-news-ticker");ticker?.addEventListener("mouseenter",()=>clearInterval(timer));ticker?.addEventListener("mouseleave",restart);
+ show(0);restart();
+})();
+</script>
 </body></html>
