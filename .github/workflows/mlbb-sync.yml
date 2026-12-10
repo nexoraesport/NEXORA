@@ -38,5 +38,6 @@ jobs:
             echo "No match data changes."
           else
             git commit -m "chore: refresh MLBB match data"
+            git pull --rebase origin main
             git push
           fi
