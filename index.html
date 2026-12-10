@@ -208,6 +208,61 @@ dialog::backdrop{background:rgba(3,3,9,.82);backdrop-filter:blur(7px)}
 .nx-match-toolbar{margin-bottom:10px}
 .nx-match-count{margin-bottom:9px}
 
+
+/* NEXORA template refresh */
+:root{scroll-behavior:smooth;scroll-padding-top:88px}
+header{position:sticky;top:0;z-index:100;background:rgba(10,8,16,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(205,165,255,.12)}
+header .wrap{min-height:72px}
+.links{gap:clamp(10px,1.5vw,22px)}
+.links a{font-size:11px;letter-spacing:.045em;opacity:.86;transition:color .2s,opacity .2s}
+.links a:hover{opacity:1;color:#d8b4fe}
+section:not(.nx-featured-news){padding-top:clamp(56px,7vw,92px);padding-bottom:clamp(56px,7vw,92px)}
+.wrap{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+.hero{padding-top:clamp(54px,7vw,92px)!important}
+.hero-grid{gap:clamp(28px,5vw,76px);align-items:center}
+.hero h1{font-size:clamp(54px,8vw,104px);line-height:.9;letter-spacing:-.045em}
+.hero p{max-width:560px;line-height:1.8}
+.hero-art{max-width:490px;margin-inline:auto}
+.recruit-card{border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.hero-bottom{margin-top:clamp(38px,6vw,70px)}
+.section-head{align-items:end;gap:26px;margin-bottom:32px}
+.section-head h2{line-height:.98;letter-spacing:-.025em}
+.section-head>p{max-width:440px;line-height:1.75}
+.feature-card,.achievement,.player,.transfer-highlight,.inquiry-card{border-radius:14px;box-shadow:none}
+.feature-card,.achievement{padding:clamp(20px,2.5vw,30px)}
+.player{overflow:hidden}
+.player-art{aspect-ratio:4/4.3}
+.nx-match-center{padding-block:clamp(50px,6vw,78px)!important}
+.nx-match-card{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
+.nx-match-card:hover{border-color:rgba(192,132,252,.3);transform:translateY(-2px)}
+.nx-featured-news{height:clamp(350px,43vw,520px);max-height:520px}
+.nx-featured-copy{width:min(660px,74%)}
+.nx-featured-copy h2{max-width:650px;font-size:clamp(34px,4.9vw,62px);line-height:1.02}
+.nx-featured-copy p{font-size:clamp(13px,1.3vw,15px)}
+.nx-featured-slide>img{object-position:center 38%}
+.nx-featured-shade{background:linear-gradient(90deg,rgba(7,5,12,.94) 0%,rgba(8,5,14,.76) 46%,rgba(8,5,14,.12) 100%),linear-gradient(0deg,rgba(7,5,12,.4),transparent 48%)}
+.nx-featured-dots{max-width:min(42vw,280px);overflow-x:auto;scrollbar-width:none}
+.nx-featured-dots::-webkit-scrollbar{display:none}
+.nx-featured-dots button{flex:0 0 7px}
+.nx-featured-dots button.active{flex-basis:22px}
+footer{padding-block:32px}
+@media(max-width:760px){
+ header .wrap{min-height:64px}
+ .wrap{width:calc(100% - 30px)}
+ .links{gap:0}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-art{width:min(100%,430px)}
+ .section-head{align-items:flex-start;flex-direction:column;gap:12px}
+ .section-head>p{max-width:100%}
+ .nx-featured-news{height:420px}
+ .nx-featured-copy{left:20px;bottom:70px;top:auto;transform:none;width:calc(100% - 40px)}
+ .nx-featured-copy h2{font-size:clamp(31px,8vw,43px)}
+ .nx-featured-copy p{max-width:95%;font-size:12px}
+ .nx-featured-controls{right:16px;bottom:14px;gap:8px}
+ .nx-featured-dots{max-width:38vw}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.nx-featured-slide{transition:none}}
+
 </style>
 </head>
 <body>
@@ -216,22 +271,34 @@ dialog::backdrop{background:rgba(3,3,9,.82);backdrop-filter:blur(7px)}
   <nav class="links" id="navLinks"><a href="#about" data-i18n="navAbout">Hakkımızda</a><a href="#roster" data-i18n="navRoster">Kadromuz</a><a href="#transfer">Transfer</a><a href="#matches" data-i18n="navMatches">Maç Takvimi</a><a href="#achievements" data-i18n="navWins">Başarılar</a><a href="#news" data-i18n="navNews">Haberler</a><a href="#join" data-i18n="navJoin">Bize Katıl</a><a href="#partnerships">İş Birliği</a></nav>
   <div class="nav-actions"><button class="lang" id="langBtn" aria-label="Change language">EN</button><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div>
 </div></header>
-<section id="news" class="nx-featured-news" aria-label="Öne çıkan MLBB haberleri">
+<section id="news" class="nx-featured-news" aria-label="MLBB haberleri">
  <div class="nx-featured-track">
   <article class="nx-featured-slide active">
-   <img src="https://en.moonton.com/upload/image/20261022/7116b6bbf8c4a81afe5aed8bb62b5ad5.JPEG" alt="M8 Dünya Şampiyonası İstanbul tanıtım görseli" fetchpriority="high">
-   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>SON GELİŞME · M8 WORLD CHAMPIONSHIP</span><h2>M8 DÜNYA ŞAMPİYONASI<br>İSTANBUL'A GELİYOR</h2><p>MLBB'nin M Serisi tarihinde ilk Avrupa durağı: Ocak 2027'de İstanbul.</p><a href="https://en.moonton.com/news/388.html" target="_blank" rel="noopener noreferrer">RESMÎ DUYURUYU OKU ↗</a></div>
+   <img src="https://mlbbesports.com/storage/uploads/news/download-1-Sw0e.webp" alt="Todak M8 ürün koleksiyonu" fetchpriority="high">
+   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>10 ARALIK 2026 · İŞ BİRLİĞİ</span><h2>TODAK, M8'İN KÜRESEL PARTNERİ OLDU</h2><p>MOONTON, Todak'ı M8'in resmî oyun koltuğu ve ürün partneri olarak duyurdu.</p><a href="https://mlbbesports.com/news/moonton-games-and-todak-ink-global-m8-world-championship-partnership" target="_blank" rel="noopener noreferrer">HABERİ OKU ↗</a></div>
   </article>
   <article class="nx-featured-slide">
-   <img src="https://en.moonton.com/upload/image/20261022/22b9061becaa933015adda9bb6d001e9.jpg" alt="M8 İstanbul etkinlik salonları">
-   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>İSTANBUL · OCAK 2027</span><h2>M8'İN İSTANBUL<br>SAHNELERİ BELLİ OLDU</h2><p>Knockout Stage ESA Espor Arena'da, büyük final Ora Arena'da.</p><a href="https://www.biletix.com/etkinlik-grup/5658352273/ISTANBUL/tr/mobile-legends-bang-bang-m8-world-championship-2027" target="_blank" rel="noopener noreferrer">ETKİNLİK BİLGİLERİ ↗</a></div>
+   <img src="https://mlbbesports.com/storage/uploads/news/1-CVhZ.jpg" alt="MCT SEA Championship Tour ve Toshiba iş birliği" loading="lazy">
+   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>17 KASIM 2026 · MCT SEA</span><h2>MCT SEA'DE 12 TAKIM, M8 YOLUNDA</h2><p>11 ülkeden takımların katıldığı yeni bölgesel turnuva, M8'e uzanan önemli bir fırsat sunuyor.</p><a href="https://mlbbesports.com/news/toshiba-tv-joins-the-inaugural-mlbb-sea-championship-tour-as-official-premium-partner-group-draw-launches-12-teams-road-to-the-m8-world-championship" target="_blank" rel="noopener noreferrer">AYRINTILARI GÖR ↗</a></div>
   </article>
   <article class="nx-featured-slide">
-   <img src="https://en.moonton.com/upload/image/20261022/cf8077e1052df473c1a484810f610238.JPEG" alt="M8 turnuva formatı görseli">
-   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>TURNUVA FORMATI · M8</span><h2>16 TAKIM.<br>TEK ŞAMPİYON.</h2><p>Swiss Stage ve çift eleme formatıyla İstanbul'da büyük mücadele.</p><a href="https://mlbbesports.com/news/m8-world-championship-to-set-sail-from-bangkok-to-istanbul-tournament-format-venue-and-ticketing-unveiled-for-historic-europe-debut" target="_blank" rel="noopener noreferrer">FORMATI İNCELE ↗</a></div>
+   <img src="https://mlbbesports.com/storage/uploads/news/4-bJQ4.jpg" alt="DREAMMAX MCT Americas şampiyonluk takımı" loading="lazy">
+   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>17 KASIM 2026 · MCT AMER</span><h2>DREAMMAX, M8 ANA SAHNE BİLETİNİ ALDI</h2><p>Brezilya ekibi MCT Americas finalini kazanarak İstanbul'daki M8 Main Stage'e yükseldi.</p><a href="https://mlbbesports.com/news/dreammax-lead-the-americas-onto-the-world-stage-as-the-m8-world-championship-heads-to-europe" target="_blank" rel="noopener noreferrer">HABERİ OKU ↗</a></div>
+  </article>
+  <article class="nx-featured-slide">
+   <img src="https://mlbbesports.com/storage/uploads/news/1-t2OD.jpg" alt="The MongolZ MCT East Asia şampiyonu" loading="lazy">
+   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>1 KASIM 2026 · MCT EAST ASIA</span><h2>THE MONGOLZ, M8 ANA SAHNE'YE KATILDI</h2><p>Moğolistan temsilcisi MCT East Asia şampiyonluğuyla doğrudan M8 Main Stage'e katılma hakkı kazandı.</p><a href="https://mlbbesports.com/news/the-mongolz-break-mct-east-asias-first-ever-immortality-armour-to-win-on-home-soil-and-qualify-for-the-m8-world-championship" target="_blank" rel="noopener noreferrer">SONUÇLARI İNCELE ↗</a></div>
+  </article>
+  <article class="nx-featured-slide">
+   <img src="https://mlbbesports.com/assets/bangkok.webp" alt="M8 Wild Card Bangkok tanıtım görseli" loading="lazy">
+   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>M8 WORLD CHAMPIONSHIP · ARALIK 2026</span><h2>M8 WILD CARD: BANGKOK'TA 10 TAKIM</h2><p>Wild Card aşamasında 10 takım, İstanbul'daki ana sahne için üç bileti kazanmaya çalışacak.</p><a href="https://mlbbesports.com/news/m8-world-championship-to-set-sail-from-bangkok-to-istanbul-tournament-format-venue-and-ticketing-unveiled-for-historic-europe-debut" target="_blank" rel="noopener noreferrer">FORMATI İNCELE ↗</a></div>
+  </article>
+  <article class="nx-featured-slide">
+   <img src="https://en.moonton.com/upload/image/20261022/7116b6bbf8c4a81afe5aed8bb62b5ad5.JPEG" alt="M8 Dünya Şampiyonası İstanbul tanıtım görseli" loading="lazy">
+   <div class="nx-featured-shade"></div><div class="nx-featured-copy"><span>OCAK 2027 · İSTANBUL</span><h2>M8 DÜNYA ŞAMPİYONASI İSTANBUL'DA</h2><p>M Serisi tarihinde ilk Avrupa finali Türkiye'de düzenlenecek. Büyük finalin adresi Ora Arena.</p><a href="https://en.moonton.com/news/388.html" target="_blank" rel="noopener noreferrer">RESMÎ DUYURU ↗</a></div>
   </article>
  </div>
- <div class="nx-featured-controls"><button type="button" id="nxNewsPrev" aria-label="Önceki haber">‹</button><div class="nx-featured-dots"><button class="active" data-news-slide="0" aria-label="1. haber"></button><button data-news-slide="1" aria-label="2. haber"></button><button data-news-slide="2" aria-label="3. haber"></button></div><button type="button" id="nxNewsNext" aria-label="Sonraki haber">›</button><span id="nxNewsCount">01 / 03</span></div>
+ <div class="nx-featured-controls"><button type="button" id="nxNewsPrev" aria-label="Önceki haber">‹</button><div class="nx-featured-dots" id="nxNewsDots"></div><button type="button" id="nxNewsNext" aria-label="Sonraki haber">›</button><span id="nxNewsCount">01 / 06</span></div>
 </section>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid">
@@ -469,12 +536,14 @@ const nxApplicationForm=document.getElementById("nexoraApplicationForm");if(nxAp
 <!-- Featured news carousel -->
 <script>
 (function(){
- const slides=[...document.querySelectorAll(".nx-featured-slide")],dots=[...document.querySelectorAll("[data-news-slide]")];
+ const slides=[...document.querySelectorAll(".nx-featured-slide")],dotsHost=document.getElementById("nxNewsDots");
  const count=document.getElementById("nxNewsCount"),prev=document.getElementById("nxNewsPrev"),next=document.getElementById("nxNewsNext"),host=document.querySelector(".nx-featured-news");
  if(!slides.length)return;
  let index=0,timer=null;
- function show(n){index=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle("active",i===index));dots.forEach((el,i)=>el.classList.toggle("active",i===index));if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");}
- function restart(){clearInterval(timer);timer=setInterval(()=>show(index+1),5000);}
+ if(dotsHost)slides.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.dataset.newsSlide=String(i);dot.setAttribute("aria-label",(i+1)+". haber");if(i===0)dot.classList.add("active");dotsHost.appendChild(dot)});
+ const dots=[...document.querySelectorAll("[data-news-slide]")];
+ function show(n){index=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle("active",i===index));dots.forEach((el,i)=>{el.classList.toggle("active",i===index);el.setAttribute("aria-current",i===index?"true":"false")});if(count)count.textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");}
+ function restart(){clearInterval(timer);timer=setInterval(()=>show(index+1),6000);}
  prev?.addEventListener("click",()=>{show(index-1);restart()});next?.addEventListener("click",()=>{show(index+1);restart()});
  dots.forEach(dot=>dot.addEventListener("click",()=>{show(Number(dot.dataset.newsSlide)||0);restart()}));
  host?.addEventListener("mouseenter",()=>clearInterval(timer));host?.addEventListener("mouseleave",restart);
