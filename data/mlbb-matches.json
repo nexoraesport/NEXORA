@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:45:03.569Z",
+  "generatedAt": "2026-12-19T17:56:47.229Z",
   "refreshMinutes": 5,
   "scope": [
     "MLBB only",
@@ -910,8 +910,8 @@
       "tournament": "M8 Wild Card · Eleme",
       "blueTeam": "FUT Esports",
       "redTeam": "Titan Esports Club",
-      "score": "VS",
-      "status": "YAKLAŞIYOR",
+      "score": "3 - 2",
+      "status": "TAMAMLANDI",
       "date": "2026-12-19",
       "time": "",
       "format": "BO5",
@@ -926,7 +926,7 @@
       "region": "m8",
       "tournament": "M8 Wild Card · Eleme",
       "blueTeam": "Saigon Phantom",
-      "redTeam": "TBD",
+      "redTeam": "FUT Esports",
       "score": "VS",
       "status": "YAKLAŞIYOR",
       "date": "2026-12-20",
