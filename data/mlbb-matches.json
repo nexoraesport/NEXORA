@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:48:34.867Z",
+  "generatedAt": "2026-12-21T01:13:40.422Z",
   "refreshMinutes": 5,
   "scope": [
     "MLBB only",
@@ -60,40 +60,6 @@
   ],
   "errors": [],
   "matches": [
-    {
-      "id": "mpl-ph-m_01m8v773c774my1rf4yjva363m",
-      "providerId": "m_01m8v773c774my1rf4yjva363m",
-      "region": "ph",
-      "tournament": "MPL Philippines · Season 18",
-      "blueTeam": "ONIC PH",
-      "redTeam": "TNC Pro Team",
-      "score": "3 - 2",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-21",
-      "time": "15:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v773c774my1rf4yjva363m",
-      "provider": "MPL Hub",
-      "credit": null
-    },
-    {
-      "id": "mpl-ph-m_01m8v773c7vgf61ef0jaffwkjp",
-      "providerId": "m_01m8v773c7vgf61ef0jaffwkjp",
-      "region": "ph",
-      "tournament": "MPL Philippines · Season 18",
-      "blueTeam": "Aurora Gaming",
-      "redTeam": "Smart Omega",
-      "score": "3 - 2",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-21",
-      "time": "19:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v773c7vgf61ef0jaffwkjp",
-      "provider": "MPL Hub",
-      "credit": null
-    },
     {
       "id": "mpl-ph-m_01m8v773c7es96dyevwxcqqvpd",
       "providerId": "m_01m8v773c7es96dyevwxcqqvpd",
