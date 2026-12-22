@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T01:13:40.422Z",
+  "generatedAt": "2026-12-22T04:06:20.217Z",
   "refreshMinutes": 5,
   "scope": [
     "MLBB only",
@@ -60,40 +60,6 @@
   ],
   "errors": [],
   "matches": [
-    {
-      "id": "mpl-ph-m_01m8v773c7es96dyevwxcqqvpd",
-      "providerId": "m_01m8v773c7es96dyevwxcqqvpd",
-      "region": "ph",
-      "tournament": "MPL Philippines · Season 18",
-      "blueTeam": "ONIC PH",
-      "redTeam": "Team Falcons",
-      "score": "0 - 3",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-22",
-      "time": "15:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v773c7es96dyevwxcqqvpd",
-      "provider": "MPL Hub",
-      "credit": null
-    },
-    {
-      "id": "mpl-ph-m_01m8v773c87fvjky0dkfp05rtx",
-      "providerId": "m_01m8v773c87fvjky0dkfp05rtx",
-      "region": "ph",
-      "tournament": "MPL Philippines · Season 18",
-      "blueTeam": "Aurora Gaming",
-      "redTeam": "Team Liquid PH",
-      "score": "3 - 1",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-22",
-      "time": "19:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v773c87fvjky0dkfp05rtx",
-      "provider": "MPL Hub",
-      "credit": null
-    },
     {
       "id": "mpl-ph-m_01m8v773caqx30mw7wt5mthfmm",
       "providerId": "m_01m8v773caqx30mw7wt5mthfmm",
