@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T01:38:24.852Z",
+  "generatedAt": "2026-12-28T02:43:00.700Z",
   "refreshMinutes": 5,
   "scope": [
     "MLBB only",
@@ -60,40 +60,6 @@
   ],
   "errors": [],
   "matches": [
-    {
-      "id": "mpl-my-m_01m8v7b8trj76dkqjtfvet5xsm",
-      "providerId": "m_01m8v7b8trj76dkqjtfvet5xsm",
-      "region": "my",
-      "tournament": "MPL Malaysia · Season 18",
-      "blueTeam": "TEAM VAMOS",
-      "redTeam": "TEAM FLASH",
-      "score": "3 - 1",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-28",
-      "time": "15:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v7b8trj76dkqjtfvet5xsm",
-      "provider": "MPL Hub",
-      "credit": null
-    },
-    {
-      "id": "mpl-my-m_01m8v7b8trjc0r9m76efcq85m9",
-      "providerId": "m_01m8v7b8trjc0r9m76efcq85m9",
-      "region": "my",
-      "tournament": "MPL Malaysia · Season 18",
-      "blueTeam": "INVICTUS GAMING",
-      "redTeam": "BIGETRON MY BY VIT",
-      "score": "1 - 3",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-28",
-      "time": "19:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v7b8trjc0r9m76efcq85m9",
-      "provider": "MPL Hub",
-      "credit": null
-    },
     {
       "id": "mpl-my-m_01m8v7b8tvw4svjnqnwv6z4ng6",
       "providerId": "m_01m8v7b8tvw4svjnqnwv6z4ng6",
