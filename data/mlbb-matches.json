@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:35:01.816Z",
+  "generatedAt": "2026-12-30T00:29:02.278Z",
   "refreshMinutes": 5,
   "scope": [
     "MLBB only",
@@ -60,40 +60,6 @@
   ],
   "errors": [],
   "matches": [
-    {
-      "id": "mpl-my-m_01m8v7b8tw4evg5mcf97qfzxpa",
-      "providerId": "m_01m8v7b8tw4evg5mcf97qfzxpa",
-      "region": "my",
-      "tournament": "MPL Malaysia · Season 18",
-      "blueTeam": "TEAM VAMOS",
-      "redTeam": "BIGETRON MY BY VIT",
-      "score": "3 - 1",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-30",
-      "time": "15:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v7b8tw4evg5mcf97qfzxpa",
-      "provider": "MPL Hub",
-      "credit": null
-    },
-    {
-      "id": "mpl-my-m_01m8v7b8txdmektebwn3pssckz",
-      "providerId": "m_01m8v7b8txdmektebwn3pssckz",
-      "region": "my",
-      "tournament": "MPL Malaysia · Season 18",
-      "blueTeam": "TEAM REY",
-      "redTeam": "SELANGOR RED GIANTS",
-      "score": "0 - 3",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-30",
-      "time": "19:00",
-      "format": "BO5",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v7b8txdmektebwn3pssckz",
-      "provider": "MPL Hub",
-      "credit": null
-    },
     {
       "id": "mpl-my-m_01m8v7b8tyknxcz3mnse6n65s5",
       "providerId": "m_01m8v7b8tyknxcz3mnse6n65s5",
