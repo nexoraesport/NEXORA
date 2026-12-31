@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T07:04:42.055Z",
+  "generatedAt": "2026-12-31T01:43:54.020Z",
   "refreshMinutes": 5,
   "scope": [
     "MLBB only",
@@ -60,24 +60,6 @@
   ],
   "errors": [],
   "matches": [
-    {
-      "id": "mpl-my-m_01m8v7b8tyknxcz3mnse6n65s5",
-      "providerId": "m_01m8v7b8tyknxcz3mnse6n65s5",
-      "region": "my",
-      "tournament": "MPL Malaysia · Season 18",
-      "blueTeam": "TEAM VAMOS",
-      "redTeam": "TEAM REY",
-      "score": "2 - 4",
-      "status": "TAMAMLANDI",
-      "date": "2026-10-31",
-      "time": "17:30",
-      "format": "BO7",
-      "sourceUrl": "https://mpl.mlbbhub.com/",
-      "detailUrl": "https://mpl.mlbbhub.com/api/v2/matches/m_01m8v7b8tyknxcz3mnse6n65s5",
-      "provider": "MPL Hub",
-      "credit": null,
-      "playerStats": "TEAM REY | SEPAT | 2 | 2 | 9 | — | —\nTEAM REY | Cliveee | 5 | 2 | 6 | — | —\nTEAM REY | Kyym | 4 | 2 | 8 | — | —\nTEAM REY | Novaxcobar | 0 | 2 | 13 | — | —\nTEAM REY | Dolynn | 3 | 4 | 9 | — | —\nTEAM VAMOS | Sizkaa | 3 | 2 | 6 | — | —\nTEAM VAMOS | NATCO | 2 | 4 | 8 | — | —\nTEAM VAMOS | CLAWKUN | 3 | 2 | 8 | — | —\nTEAM VAMOS | ZQEEF | 0 | 6 | 9 | — | —\nTEAM VAMOS | ERROR404 | 4 | 0 | 5 | — | —\nTEAM VAMOS | Sizkaa | 2 | 3 | 3 | — | —\nTEAM VAMOS | NATCO | 3 | 1 | 2 | — | —\nTEAM VAMOS | CLAWKUN | 2 | 2 | 5 | — | —\nTEAM VAMOS | ZQEEF | 0 | 2 | 7 | — | —\nTEAM VAMOS | ERROR404 | 0 | 3 | 7 | — | —\nTEAM REY | SEPAT | 0 | 0 | 10 | — | —\nTEAM REY | Cliveee | 2 | 1 | 4 | — | —\nTEAM REY | Kyym | 0 | 2 | 11 | — | —\nTEAM REY | Novaxcobar | 1 | 4 | 4 | — | —\nTEAM REY | Dolynn | 8 | 0 | 1 | — | —\nTEAM VAMOS | Sizkaa | 6 | 3 | 5 | — | —\nTEAM VAMOS | NATCO | 3 | 1 | 9 | — | —\nTEAM VAMOS | CLAWKUN | 2 | 3 | 10 | — | —\nTEAM VAMOS | ZQEEF | 2 | 4 | 9 | — | —\nTEAM VAMOS | ERROR404 | 1 | 4 | 11 | — | —\nTEAM REY | SEPAT | 1 | 6 | 10 | — | —\nTEAM REY | Cliveee | 8 | 1 | 3 | — | —\nTEAM REY | Kyym | 2 | 0 | 10 | — | —\nTEAM REY | Novaxcobar | 1 | 6 | 6 | — | —\nTEAM REY | Dolynn | 3 | 1 | 8 | — | —\nTEAM REY | SEPAT | 2 | 4 | 2 | — | —\nTEAM REY | Cliveee | 0 | 2 | 3 | — | —\nTEAM REY | Kyym | 0 | 3 | 4 | — | —\nTEAM REY | Novaxcobar | 1 | 3 | 4 | — | —\nTEAM REY | Dolynn | 3 | 3 | 3 | — | —\nTEAM VAMOS | Sizkaa | 4 | 0 | 4 | — | —\nTEAM VAMOS | NATCO | 6 | 1 | 3 | — | —\nTEAM VAMOS | CLAWKUN | 4 | 0 | 6 | — | —\nTEAM VAMOS | ZQEEF | 1 | 3 | 9 | — | —\nTEAM VAMOS | ERROR404 | 0 | 2 | 9 | — | —\nTEAM VAMOS | Sizkaa | 1 | 3 | 2 | — | —\nTEAM VAMOS | NATCO | 2 | 5 | 2 | — | —\nTEAM VAMOS | CLAWKUN | 1 | 3 | 5 | — | —\nTEAM VAMOS | ZQEEF | 0 | 3 | 3 | — | —\nTEAM VAMOS | ERROR404 | 2 | 5 | 2 | — | —\nTEAM REY | SEPAT | 0 | 1 | 12 | — | —\nTEAM REY | Cliveee | 6 | 1 | 10 | — | —\nTEAM REY | Kyym | 1 | 2 | 12 | — | —\nTEAM REY | Novaxcobar | 5 | 0 | 8 | — | —\nTEAM REY | Dolynn | 7 | 2 | 5 | — | —\nTEAM REY | SEPAT | 3 | 0 | 7 | — | —\nTEAM REY | Cliveee | 1 | 0 | 11 | — | —\nTEAM REY | Kyym | 1 | 1 | 11 | — | —\nTEAM REY | Novaxcobar | 2 | 0 | 6 | — | —\nTEAM REY | Dolynn | 6 | 0 | 7 | — | —\nTEAM VAMOS | Sizkaa | 0 | 5 | 0 | — | —\nTEAM VAMOS | NATCO | 0 | 3 | 0 | — | —\nTEAM VAMOS | CLAWKUN | 0 | 1 | 1 | — | —\nTEAM VAMOS | ZQEEF | 0 | 2 | 1 | — | —\nTEAM VAMOS | ERROR404 | 1 | 2 | 0 | — | —"
-    },
     {
       "id": "mpl-my-m_01m8v7b8tycz036qpwe1gvckd9",
       "providerId": "m_01m8v7b8tycz036qpwe1gvckd9",
